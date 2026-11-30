@@ -1,5 +1,4 @@
 
--
 # rwth cluster has super old zsh
 IS_ROCKY_INTERACTIVE=false
 if grep -qi "rocky" /etc/os-release && [[ -o interactive ]]; then
@@ -178,3 +177,9 @@ fi
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
+# Turn off mouse reporting before each prompt. If an ssh session dies while a
+# remote tmux/vim/htop has mouse tracking on (e.g. after suspend/hibernate),
+# kitty keeps sending mouse events and the shell prints garbage like 35;112;6M.
+_reset_mouse_tracking() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l' }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_mouse_tracking
