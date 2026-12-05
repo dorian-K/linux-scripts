@@ -180,6 +180,12 @@ fi
 # Turn off mouse reporting before each prompt. If an ssh session dies while a
 # remote tmux/vim/htop has mouse tracking on (e.g. after suspend/hibernate),
 # kitty keeps sending mouse events and the shell prints garbage like 35;112;6M.
-_reset_mouse_tracking() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l' }
+_reset_mouse_tracking() {
+  if (( ${+_mouse_reset_armed} )); then
+    printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l'
+  else
+    typeset -g _mouse_reset_armed=1
+  fi
+}
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _reset_mouse_tracking
