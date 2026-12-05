@@ -102,7 +102,7 @@ ZSH_CUSTOM=$HOME/.oh-my-zsh-custom
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting z alias-finder docker)
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting alias-finder docker)
 
 zstyle ':omz:plugins:alias-finder' autoload yes # disabled by default
 zstyle ':omz:plugins:alias-finder' cheaper yes # disabled by default
@@ -113,6 +113,10 @@ ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 #source /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
 
 source $ZSH/oh-my-zsh.sh
+
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+# Ctrl+R history, Ctrl+T files, Alt+C cd. `fzf --zsh` needs fzf >= 0.48.
+command -v fzf >/dev/null && source <(fzf --zsh 2>/dev/null)
 
 yay() { PAGER="$HOME/.local/bin/aur-llm-review" GIT_PAGER="$HOME/.local/bin/aur-llm-review" command yay "$@"; }
 
