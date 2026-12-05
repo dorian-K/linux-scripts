@@ -198,8 +198,8 @@ hl.animation({ leaf = "layersIn", enabled = false, speed = 0.5, bezier = "easeOu
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 3, bezier = "easeOutQuint" })
 hl.animation({ leaf = "fadeLayersOut", enabled = false })
--- Slide half the screen with a fade, ~150ms (speed is in 100ms units).
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "md3_decel", style = "slidefade 50%" })
+-- Slide 30% of the screen with a fade, ~100ms (speed is in 100ms units).
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "md3_decel", style = "slidefade 30%" })
 
 -------------------------
 ---- WORKSPACE RULES ----
