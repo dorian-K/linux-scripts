@@ -196,8 +196,8 @@ hl.animation({ leaf = "layersIn", enabled = false, speed = 0.5, bezier = "easeOu
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 3, bezier = "easeOutQuint" })
 hl.animation({ leaf = "fadeLayersOut", enabled = false })
--- Instant workspace switches (also covers the special workspace).
-hl.animation({ leaf = "workspaces", enabled = false })
+-- Short slide (20% of the screen) with a fade, ~150ms (speed is in 100ms units).
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "easeOutQuint", style = "slidefade 20%" })
 
 -------------------------
 ---- WORKSPACE RULES ----
