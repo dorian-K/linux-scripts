@@ -1,5 +1,8 @@
 @import "mocha.css";
 
+/* Bar text stays the original near-white rather than Catppuccin's bluish @text. */
+@define-color fg #d9d8d8;
+
 /* Minimal, text-only bar: a faint translucent strip, palette colours only for
    state (active workspace, warnings), one spacing rule for every module. */
 
@@ -14,7 +17,7 @@
 
 window#waybar {
     background: alpha(@crust, 0.25);
-    color: @text;
+    color: @fg;
     /* keeps text readable over bright wallpaper */
     text-shadow: 0 1px 2px alpha(@crust, 0.8);
 }
@@ -25,16 +28,16 @@ window#waybar {
 
 #workspaces button {
     padding: 0 7px;
-    color: alpha(@text, 0.4);
+    color: alpha(@fg, 0.4);
     background: none;
 }
 
 #workspaces button:hover {
-    background: alpha(@text, 0.08);
+    background: alpha(@fg, 0.08);
 }
 
 #workspaces button.visible {
-    color: alpha(@text, 0.75);
+    color: alpha(@fg, 0.75);
 }
 
 #workspaces button.active {
@@ -51,7 +54,7 @@ window#waybar {
 }
 
 #window {
-    color: @subtext0;
+    color: @fg;
 }
 
 #clock {
@@ -81,5 +84,5 @@ tooltip {
 }
 
 tooltip label {
-    color: @text;
+    color: @fg;
 }
