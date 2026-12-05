@@ -9,6 +9,7 @@ sudo pacman -S --needed --noconfirm zoxide fzf ripgrep hyprland hyprpaper hyprla
   gnome-keyring network-manager-applet dunst hyprpicker swayosd
 
 install -Dm755 misc/aur-llm-review ~/.local/bin/aur-llm-review
+cc -O2 -o ~/.local/bin/hyprlauncher-open misc/hyprlauncher-open.c
 
 yay --save --answerdiff=All --version
 

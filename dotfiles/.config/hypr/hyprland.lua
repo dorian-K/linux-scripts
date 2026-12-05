@@ -93,7 +93,9 @@ hl.monitor({
 local terminal = "kitty -1"
 local fileManager = "nautilus"
 -- local menu = "wofi --show drun --insensitive"
-local menu = "hyprlauncher"
+-- Talks to the hyprlauncher daemon (started below) directly; the stock client
+-- spends ~50ms loading libraries per press. See misc/hyprlauncher-open.c.
+local menu = "~/.local/bin/hyprlauncher-open"
 
 -----------------------
 ---- LOOK AND FEEL ----
