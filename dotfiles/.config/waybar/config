@@ -1,4 +1,5 @@
 {
+  "reload_style_on_change": true,
   "layer": "bottom",
   "position": "top",
   "height": 30,
@@ -12,7 +13,6 @@
   "modules-right": [
     "tray",
     "custom/storage",
-    "custom/audio-switch",
     "pulseaudio",
     "network",
     "custom/gnome-settings",
@@ -58,29 +58,30 @@
     "format-alt-click": "click-right",
     "format-icons": {
       "wifi": [
-        "",
-        "",
-        ""
+        "󰤟",
+        "󰤢",
+        "󰤥",
+        "󰤨"
       ],
       "ethernet": [
-        ""
+        "󰈀"
       ],
       "disconnected": [
-        ""
+        "󰤮"
       ]
     },
-    "on-click": "termite -e nmtui",
+    "on-click": "kitty -e nmtui",
     "tooltip": false
   },
   "pulseaudio": {
-    "format": "{icon}",
-    "format-alt": "{volume} {icon}",
+    "format": "{desc} {icon}",
+    "format-alt": "{desc} {volume}% {icon}",
     "format-alt-click": "click-right",
-    "format-muted": "",
+    "format-muted": "{desc} ",
     "format-icons": {
       "headphone": "",
-      "hands-free": "",
-      "headset": "",
+      "hands-free": "",
+      "headset": "",
       "phone": "",
       "phone-muted": "",
       "portable": "",
@@ -91,8 +92,9 @@
       ]
     },
     "scroll-step": 10,
-    "on-click": "pavucontrol",
-    "tooltip": false
+    "on-click": "~/.config/waybar/modules/audio-switch.py",
+    "tooltip": false,
+    "on-click-middle": "pavucontrol"
   },
   "custom/spotify": {
     "interval": 1,
@@ -100,13 +102,6 @@
     "exec": "~/.config/waybar/modules/spotify.sh",
     "exec-if": "pgrep spotify",
     "escape": true
-  },
-  "custom/audio-switch": {
-    "interval": 1,
-    "format": "{}",
-    "on-click": "~/.config/waybar/modules/audio-switch.py",
-    "exec": "~/.config/waybar/modules/audio-get-dev.sh",
-    "tooltip": false
   },
   "custom/storage": {
     "format": "{} ",
@@ -117,10 +112,9 @@
     "exec": "~/.config/waybar/modules/storage.sh"
   },
   "custom/gnome-settings": {
-    "exec": "echo ' ⚙️'",
+    "format": " ⚙️",
     "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center",
-    "tooltip": "Open GNOME Control Center",
-    "interval": 3600
+    "tooltip": false
   },
   "backlight": {
     "format": "{icon}",

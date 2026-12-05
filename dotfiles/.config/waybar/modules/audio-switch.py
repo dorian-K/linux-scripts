@@ -19,7 +19,7 @@ ENABLE_NOTIFICATIONS = True  # Set to False to disable notifications
 def notify(message):
     """Send a notification if enabled."""
     if ENABLE_NOTIFICATIONS:
-        subprocess.run(["dbus-launch", "notify-send", "Audio Switch", message])
+        subprocess.run(["notify-send", "Audio Switch", message])
 
 
 def get_sinks():
