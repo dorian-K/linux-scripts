@@ -407,6 +407,9 @@ hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk)$" }, float = true 
 hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk)$" }, center = true })
 hl.window_rule({ match = { class = "^(xdg-desktop-portal-gtk)$" }, size = { 900, 500 } })
 
+-- Super+R should show the launcher at once, without the 300ms layer fade-in.
+hl.layer_rule({ match = { namespace = "^hyprlauncher$" }, no_anim = true })
+
 -------------------
 ---- AUTOSTART ----
 -------------------
