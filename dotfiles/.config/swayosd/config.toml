@@ -1,5 +1,5 @@
 [server]
-# Fraction of the screen height where the popup's bottom edge sits. 0.085 puts
-# the ~44px strip just under the 30px bar on the laptop (960px logical); on
-# taller monitors it floats a bit lower.
-top_margin = 0.085
+# Fraction of the screen height where the popup's bottom edge sits. 0.1 leaves
+# about a 20px gap under the 30px bar on the laptop (960px logical); on taller
+# monitors it floats lower.
+top_margin = 0.1

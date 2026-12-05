@@ -1,9 +1,12 @@
-/* A hairline strip under the bar: same translucent crust and near-white as
+/* A thin strip under the bar: same translucent crust and near-white as
    the Waybar style (waybar/mocha.css), a 2px level line. */
 
 window#osd {
     border-radius: 0;
-    background: alpha(#11111b, 0.45);
+    /* mostly opaque, plus a faint light edge, so it still reads on dark
+       wallpapers and dark windows */
+    background: alpha(#1e1e2e, 0.88);
+    border: 1px solid alpha(#d9d8d8, 0.14);
 }
 
 #container {
@@ -18,12 +21,12 @@ label {
 progressbar,
 trough,
 progress {
-    min-height: 2px;
+    min-height: 3px;
     border-radius: 0;
 }
 
 trough {
-    background: alpha(#d9d8d8, 0.15);
+    background: alpha(#d9d8d8, 0.2);
 }
 
 progress {
