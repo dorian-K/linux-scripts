@@ -290,24 +290,25 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.resize({ x = 0,   y =  40, 
 -- Screenshot
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region -z"))
 
--- Laptop multimedia keys for volume and LCD brightness
+-- Laptop multimedia keys for volume and LCD brightness. Both show their level
+-- in the SwayOSD popup (swayosd-server is started in autostart).
 hl.bind("XF86AudioRaiseVolume",
-    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ && ~/.config/mako/wp-vol.sh"),
+    hl.dsp.exec_cmd("~/.config/hypr/osd-fade.sh volume 5"),
     { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume",
-    hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && ~/.config/mako/wp-vol.sh"),
+    hl.dsp.exec_cmd("~/.config/hypr/osd-fade.sh volume -5"),
     { locked = true, repeating = true })
 hl.bind("XF86AudioMute",
-    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+    hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),
     { locked = true, repeating = false })
 hl.bind("XF86AudioMicMute",
-    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+    hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),
     { locked = true, repeating = false })
 hl.bind("XF86MonBrightnessUp",
-    hl.dsp.exec_cmd("brightnessctl s -e 8%+ && ~/.config/mako/brightness.sh"),
+    hl.dsp.exec_cmd("~/.config/hypr/osd-fade.sh brightness 8"),
     { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown",
-    hl.dsp.exec_cmd("brightnessctl s -e 8%- && ~/.config/mako/brightness.sh"),
+    hl.dsp.exec_cmd("~/.config/hypr/osd-fade.sh brightness -8"),
     { locked = true, repeating = true })
 
 -- Requires playerctl
@@ -418,6 +419,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("spotify")
     hl.exec_cmd("discord")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("swayosd-server")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("flatpak run com.github.wwmm.easyeffects --gapplication-service")
