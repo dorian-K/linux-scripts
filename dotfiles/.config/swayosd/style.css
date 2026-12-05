@@ -28,6 +28,9 @@ trough {
 
 progress {
     background: #d9d8d8;
+    /* the GTK theme gives the fill -1px side margins, which at a low level
+       makes GTK warn "reported min width -2" on every update */
+    margin: 0;
 }
 
 /* muted */
