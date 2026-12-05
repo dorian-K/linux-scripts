@@ -182,6 +182,8 @@ hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36,
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1.0 } } })
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
+-- Material Design 3 "emphasized decelerate"
+hl.curve("md3_decel", { type = "bezier", points = { { 0.05, 0.7 }, { 0.1, 1 } } })
 
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
@@ -197,7 +199,7 @@ hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 3, bezier = "easeOutQuint" })
 hl.animation({ leaf = "fadeLayersOut", enabled = false })
 -- Slide half the screen with a fade, ~50ms (speed is in 100ms units).
-hl.animation({ leaf = "workspaces", enabled = true, speed = 0.5, bezier = "easeOutQuint", style = "slidefade 50%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 0.5, bezier = "md3_decel", style = "slidefade 50%" })
 
 -------------------------
 ---- WORKSPACE RULES ----
