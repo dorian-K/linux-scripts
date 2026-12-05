@@ -20,7 +20,7 @@
     "clock"
   ],
   "hyprland/submap": {
-    "format": " {}"
+    "format": "󰌌 {}"
   },
   "hyprland/workspaces": {
     "format": "{name}",
@@ -38,13 +38,14 @@
     "format": "{capacity}% {icon}",
     "format-alt": "{time} {icon}",
     "format-icons": [
-      "",
-      "",
-      "",
-      "",
-      ""
+      "󰂎",
+      "󰁻",
+      "󰁽",
+      "󰁿",
+      "󰂁",
+      "󰁹"
     ],
-    "format-charging": "{capacity}% 🔌",
+    "format-charging": "{capacity}% 󰂄",
     "interval": 5,
     "states": {
       "warning": 25,
@@ -77,18 +78,19 @@
     "format": "{desc} {icon}",
     "format-alt": "{desc} {volume}% {icon}",
     "format-alt-click": "click-right",
-    "format-muted": "{desc} ",
+    "format-muted": "{desc} 󰖁",
     "format-icons": {
-      "headphone": "",
-      "hands-free": "",
-      "headset": "",
-      "phone": "",
-      "phone-muted": "",
-      "portable": "",
-      "car": "",
+      "headphone": "󰋋",
+      "hands-free": "󰋎",
+      "headset": "󰋎",
+      "phone": "󰏲",
+      "phone-muted": "󰷯",
+      "portable": "󰏲",
+      "car": "󰄋",
       "default": [
-        "",
-        ""
+        "󰕿",
+        "󰖀",
+        "󰕾"
       ]
     },
     "scroll-step": 10,
@@ -104,15 +106,15 @@
     "escape": true
   },
   "custom/storage": {
-    "format": "{} ",
-    "format-alt": "{percentage}% ",
+    "format": "{} 󰋊",
+    "format-alt": "{percentage}% 󰋊",
     "format-alt-click": "click-right",
     "return-type": "json",
     "interval": 60,
     "exec": "~/.config/waybar/modules/storage.sh"
   },
   "custom/gnome-settings": {
-    "format": " ⚙️",
+    "format": "󰒓",
     "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center",
     "tooltip": false
   },
