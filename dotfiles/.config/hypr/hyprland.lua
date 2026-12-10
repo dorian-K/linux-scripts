@@ -293,6 +293,8 @@ hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.resize({ x = 0,   y =  40, 
 -- Screenshot
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region -z"))
 
+hl.bind("XF86AudioMedia", hl.dsp.exec_cmd("~/.config/hypr/spotview.py"))
+
 -- Laptop multimedia keys for volume and LCD brightness. Both show their level
 -- in the SwayOSD popup (swayosd-server is started in autostart).
 hl.bind("XF86AudioRaiseVolume",

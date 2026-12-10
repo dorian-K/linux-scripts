@@ -5,7 +5,8 @@
   "height": 30,
   "modules-left": [
     "hyprland/workspaces",
-    "hyprland/submap"
+    "hyprland/submap",
+    "custom/spotview"
   ],
   "modules-center": [
     "hyprland/window"
@@ -104,6 +105,13 @@
     "exec": "~/.config/waybar/modules/spotify.sh",
     "exec-if": "pgrep spotify",
     "escape": true
+  },
+  "custom/spotview": {
+    "exec": "cat \"$XDG_RUNTIME_DIR/spotview.json\" 2>/dev/null",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 8,
+    "on-click": "~/.config/hypr/spotview.py --popup"
   },
   "custom/storage": {
     "format": "{} 󰋊",

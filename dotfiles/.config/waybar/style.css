@@ -53,6 +53,19 @@ window#waybar {
     color: @yellow;
 }
 
+#custom-spotview {
+    color: @green;
+    font-weight: bold;
+}
+
+#custom-spotview.pending {
+    color: @overlay0;
+}
+
+#custom-spotview.error {
+    color: @red;
+}
+
 #window {
     color: @fg;
 }

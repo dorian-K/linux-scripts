@@ -17,3 +17,4 @@ log/
 __pycache__/
 
 dorianko.ch_backup/
+*.key
