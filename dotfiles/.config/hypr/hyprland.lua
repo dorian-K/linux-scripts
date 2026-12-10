@@ -170,6 +170,10 @@ hl.config({
         workspace_swipe_invert = true,
         workspace_swipe_distance = 500,
     },
+
+    xwayland = {
+        force_zero_scaling = true,
+    },
 })
 
 --------------------
