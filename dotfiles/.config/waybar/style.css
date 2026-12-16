@@ -32,7 +32,14 @@ window#waybar {
     background: none;
 }
 
-#workspaces button:hover {
+/* Same faint hover highlight on everything that reacts to a click. */
+#workspaces button:hover,
+#custom-spotview:hover,
+#custom-storage:hover,
+#pulseaudio:hover,
+#network:hover,
+#custom-gnome-settings:hover,
+#battery:hover {
     background: alpha(@fg, 0.08);
 }
 
