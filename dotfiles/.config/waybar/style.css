@@ -32,6 +32,18 @@ window#waybar {
     background: none;
 }
 
+/* One quick fade for every clickable thing (the GTK theme's button fade is
+   slower, and plain modules would otherwise switch instantly). */
+#workspaces button,
+#custom-spotview,
+#custom-storage,
+#pulseaudio,
+#network,
+#custom-gnome-settings,
+#battery {
+    transition: background-color 80ms ease-out;
+}
+
 /* Same faint hover highlight on everything that reacts to a click. */
 #workspaces button:hover,
 #custom-spotview:hover,
