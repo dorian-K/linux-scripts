@@ -44,13 +44,15 @@ window#waybar {
     transition: background-color 80ms ease-out;
 }
 
-/* Same faint hover highlight on everything that reacts to a click. */
+/* Same faint hover highlight on everything that reacts to a click.
+   Waybar 0.16 puts custom modules' label inside a box and sets the hover state
+   on the box, not on the #custom-* label, so match the hovered parent too. */
 #workspaces button:hover,
-#custom-spotview:hover,
-#custom-storage:hover,
+:hover > #custom-spotview,
+:hover > #custom-storage,
+:hover > #custom-gnome-settings,
 #pulseaudio:hover,
 #network:hover,
-#custom-gnome-settings:hover,
 #battery:hover {
     background: alpha(@fg, 0.08);
 }
