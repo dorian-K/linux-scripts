@@ -22,11 +22,23 @@ else
     exit 1
 fi
 
+# The borg passphrase is age-encrypted to a post-quantum age key
+# (see https://age-encryption.org/pq-warning). The .age variant is that key
+# protected by its own passphrase. Fall back to the SSH key for a
+# borg_keyphrase that has not been migrated yet.
+if [ -f ~/.ssh/borg_age_key.age ]; then
+    AGE_IDENTITY=~/.ssh/borg_age_key.age
+elif [ -f ~/.ssh/borg_age_key.txt ]; then
+    AGE_IDENTITY=~/.ssh/borg_age_key.txt
+else
+    AGE_IDENTITY=$KEYFILE
+fi
+
 # Decrypt once and fail early, instead of letting borg fail confusingly or
 # hang at a passphrase prompt later.
-BORG_PASSPHRASE=$(age --decrypt -i "$KEYFILE" ~/.ssh/borg_keyphrase)
+BORG_PASSPHRASE=$(age --decrypt -i "$AGE_IDENTITY" ~/.ssh/borg_keyphrase)
 if [ $? -ne 0 ] || [ -z "$BORG_PASSPHRASE" ]; then
-    echo "Could not decrypt borg passphrase with $KEYFILE. Exiting."
+    echo "Could not decrypt borg passphrase with $AGE_IDENTITY. Exiting."
     exit 1
 fi
 export BORG_PASSPHRASE
