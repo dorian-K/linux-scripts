@@ -32,7 +32,28 @@ window#waybar {
     background: none;
 }
 
-#workspaces button:hover {
+/* One quick fade for every clickable thing (the GTK theme's button fade is
+   slower, and plain modules would otherwise switch instantly). */
+#workspaces button,
+#custom-spotview,
+#custom-storage,
+#pulseaudio,
+#network,
+#custom-gnome-settings,
+#battery {
+    transition: background-color 80ms ease-out;
+}
+
+/* Same faint hover highlight on everything that reacts to a click.
+   Waybar 0.16 puts custom modules' label inside a box and sets the hover state
+   on the box, not on the #custom-* label, so match the hovered parent too. */
+#workspaces button:hover,
+:hover > #custom-spotview,
+:hover > #custom-storage,
+:hover > #custom-gnome-settings,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover {
     background: alpha(@fg, 0.08);
 }
 
