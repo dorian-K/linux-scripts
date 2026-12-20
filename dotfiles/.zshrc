@@ -193,3 +193,6 @@ _reset_mouse_tracking() {
 }
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _reset_mouse_tracking
+
+export PATH="$HOME/.local/bin:$PATH"
+
